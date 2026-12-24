@@ -1,0 +1,30 @@
+{
+  "options": {
+    "name": "admin",
+    "title": "Retovix Owner",
+    "color": "#09090b",
+    "layout": "sidebar",
+    "locale": "en-IN",
+    "currency": "INR",
+    "country": "IN",
+    "dark": false,
+    "primary": "#18181b"
+  },
+  "hashes": {
+    "index.html": "0fdf9757d523",
+    "src/styles/index.css": "f3aa247e83b6",
+    "src/app/pages/HomePage.tsx": "aa7bca8eb07c",
+    "src/app/router/app.routes.tsx": "f9c9cb3a2f1b",
+    "src/app/router/routes.tsx": "1e6b5a8d1eb7",
+    "src/app/router/router.tsx": "2fc6d2890716",
+    "src/app/App.tsx": "349af54c4b7d",
+    "src/app/App.test.tsx": "576cb36ee433",
+    "src/main.tsx": "3d66fecc25c2"
+  },
+  "steps": [
+    {
+      "id": "setup",
+      "state": "built"
+    }
+  ]
+}
