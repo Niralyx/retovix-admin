@@ -30,7 +30,7 @@ Props: `node scripts/index-components.mjs DataTable` prints them from the code.
 - `@/components/ui/button` Button, IconButton
 - `@/components/ui/dropdown-menu` DropdownMenu
 - `@/components/ui/fields` CheckboxBox, Checkbox, CheckboxGroup, RadioGroup, DateControl, DatePicker, DateRangePicker, Dropdown, Combobox, MultiDropdown, EmailInput, Input, OtpInput, PasswordInput, SearchInput, Textarea
-- `@/components/ui/loader` PageLoader, SectionLoader, LoadingOverlay, TopProgressBar, Progress, Spinner
+- `@/components/ui/loader` ActivityLine, PageLoader, SectionLoader, Progress, ScanLoader, Spinner
 - `@/components/ui/modal` Dialog, Modal, Drawer
 - `@/components/ui/skeleton` Skeleton, TextSkeleton, CardSkeleton, FormSkeleton, TableSkeleton, PageSkeleton
 - `@/components/ui/toast` Toaster

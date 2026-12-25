@@ -1,7 +1,7 @@
-import { Navigate, type RouteObject } from 'react-router-dom';
+import { Navigate, Outlet, type RouteObject } from 'react-router-dom';
 import { ConsoleLayout } from '@/app/layouts/ConsoleLayout';
 import { NotFoundPage, RouteErrorPage } from '@/app/pages/StatusPages';
-import { PageLoader } from '@/components/ui/loader';
+import { ActivityLine, PageLoader } from '@/components/ui/loader';
 import { ROUTES } from '@/config/routes';
 import { GuestRoute, ProtectedRoute } from '@/features/auth';
 
@@ -9,6 +9,7 @@ import { GuestRoute, ProtectedRoute } from '@/features/auth';
 export const routes: RouteObject[] = [
   {
     HydrateFallback: () => null,
+    element: <><ActivityLine /><Outlet /></>,
     errorElement: <RouteErrorPage />,
     children: [
       {
