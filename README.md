@@ -24,7 +24,7 @@
 
 ## 🎯 Planned Capabilities
 
-> **Current state:** Initial Vite + React 19 + Tailwind CSS v4 project scaffold (`docs/PROGRESS.md`). Control-plane screens are scheduled across Milestones `M2–M5`.
+> **Built:** sign-in with an authenticator app, list of shops, one shop (details, sales totals, activity), suspend and open again, plan and trial, activity of our team. The table below is the plan for the whole console.
 
 | Area | Planned Features |
 | :--- | :--- |
@@ -53,6 +53,8 @@ npm install
 npm run dev
 ```
 
+It opens on `http://localhost:5174` and needs the Retovix API. Make your account there, in the folder of the API: `npm run build`, then `npm run admin -- save you@example.com "Your Name"`. The API address is `VITE_API_URL` (`.env.example`).
+
 | Script | Purpose |
 | :--- | :--- |
 | `npm run dev` | Start Vite dev server |
@@ -69,11 +71,15 @@ npm run dev
 ```text
 src/
 ├── app/
-│   ├── pages/           # HomePage (initial scaffold)
-│   └── router/          # Router configuration
-├── config/              # app.config, routes
-├── constants/           # ui-text
-├── lib/                 # cn helper
+│   ├── layouts/         # Frame with sidebar, login frame
+│   ├── pages/           # Status and error pages
+│   └── router/          # All routes
+├── components/          # Shared parts, the same as in retovix-web
+├── config/              # app.config, env, navigation, routes
+├── constants/           # Words of the shared parts
+├── features/            # auth, shops, activity
+├── hooks/  lib/  utils/
+├── services/            # API client and session
 ├── styles/              # Tailwind CSS v4 Black & Red theme tokens & base styles
 └── main.tsx
 ```

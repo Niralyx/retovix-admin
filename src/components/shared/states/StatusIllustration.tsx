@@ -4,10 +4,12 @@ export type StatusKind = 'notFound' | 'forbidden' | 'error' | 'offline' | 'serve
 export function StatusIllustration({ kind, className = 'h-36 w-auto sm:h-44' }: { kind: StatusKind; className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 240 160" fill="none" className={className}>
+      {/* Ground shadow ellipse (flat graphic shape, no CSS blur/shadow) */}
       <ellipse cx="120" cy="144" rx="88" ry="8" fill="#F4F4F5" />
 
       {kind === 'serverDown' && (
         <g strokeLinecap="round" strokeLinejoin="round">
+          {/* Left: Cloud / API Server Stack */}
           <rect x="30" y="34" width="66" height="84" rx="6" fill="#FFFFFF" stroke="#09090B" strokeWidth="2.5" />
           <path d="M30 48h66M30 76h66M30 104h66" stroke="#E4E4E7" strokeWidth="2" />
           <circle cx="42" cy="41" r="2.5" fill="#DC2626" />
@@ -16,9 +18,15 @@ export function StatusIllustration({ kind, className = 'h-36 w-auto sm:h-44' }: 
           <circle cx="82" cy="62" r="3" fill="#DC2626" />
           <rect x="40" y="87" width="32" height="6" rx="2" fill="#F4F4F5" />
           <circle cx="82" cy="90" r="3" fill="#D4D4D8" />
+
+          {/* Broken connection line */}
           <path d="M96 76h14M130 76h14" stroke="#DC2626" strokeWidth="2.5" strokeDasharray="4 4" />
+
+          {/* Center Disconnected Badge */}
           <circle cx="120" cy="76" r="16" fill="#FEF2F2" stroke="#DC2626" strokeWidth="2.5" />
           <path d="M114 70l12 12M126 70l-12 12" stroke="#DC2626" strokeWidth="2.5" />
+
+          {/* Right: POS Terminal / Browser */}
           <rect x="144" y="42" width="66" height="76" rx="6" fill="#FFFFFF" stroke="#09090B" strokeWidth="2.5" />
           <path d="M144 56h66" stroke="#E4E4E7" strokeWidth="2" />
           <circle cx="155" cy="49" r="2" fill="#09090B" />
@@ -39,6 +47,7 @@ export function StatusIllustration({ kind, className = 'h-36 w-auto sm:h-44' }: 
           <rect x="56" y="58" width="58" height="8" rx="2" fill="#F4F4F5" />
           <rect x="56" y="74" width="40" height="8" rx="2" fill="#F4F4F5" />
           <rect x="56" y="90" width="50" height="8" rx="2" fill="#FEF2F2" />
+          {/* Magnifier */}
           <circle cx="148" cy="82" r="22" fill="#FEF2F2" stroke="#DC2626" strokeWidth="4" />
           <path d="M164 98l18 18" stroke="#09090B" strokeWidth="5.5" />
           <path d="M142 76a6 6 0 1 1 7 6v4" stroke="#09090B" strokeWidth="2.8" />
@@ -52,7 +61,9 @@ export function StatusIllustration({ kind, className = 'h-36 w-auto sm:h-44' }: 
           <path d="M44 42h152" stroke="#E4E4E7" strokeWidth="2" />
           <circle cx="58" cy="33" r="3" fill="#DC2626" />
           <circle cx="68" cy="33" r="3" fill="#09090B" />
+          {/* Lock shackle */}
           <path d="M104 72V60a16 16 0 0 1 32 0v12" stroke="#09090B" strokeWidth="4.5" />
+          {/* Lock body */}
           <rect x="92" y="70" width="56" height="42" rx="6" fill="#09090B" />
           <circle cx="120" cy="88" r="5" fill="#DC2626" />
           <path d="M120 92v9" stroke="#DC2626" strokeWidth="3.5" />

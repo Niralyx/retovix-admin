@@ -7,6 +7,8 @@ import { performanceBuild } from './vite.performance.ts';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  // The API allows only this address.
+  server: { port: 5174, strictPort: true },
   build: performanceBuild,
   test: {
     environment: 'jsdom',

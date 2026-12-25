@@ -2,11 +2,9 @@
 export const ROUTES = {
   home: '/',
   login: '/login',
-  register: '/register',
-  verifyEmail: '/verify-email',
-  forgotPassword: '/forgot-password',
-  resetPassword: '/reset-password',
-  profile: '/profile',
-  notifications: '/notifications',
-  settings: '/settings',
+  shops: '/shops',
+  shop: '/shops/:shopId',
+  shopSales: '/shops/:shopId/sales',
+  shopActivity: '/shops/:shopId/activity',
+  activity: '/activity',
 } as const;

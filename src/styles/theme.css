@@ -19,12 +19,15 @@
   --color-on-secondary: #09090b;
   --color-success: #15803d;
   --color-warning: #b45309;
-  --color-danger: #dc2626;
-  --color-danger-hover: #b91c1c;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
   --color-on-danger: #ffffff;
   --color-info: #0075ef;
   --color-focus: #0075ef;
   --color-backdrop: rgb(9 9 11 / 0.6);
+
+  --color-scrollbar: #868b98;
+  --color-scrollbar-hover: #6b7080;
 
   --spacing-control-sm: 2rem;
   --spacing-control: 2.5rem;
