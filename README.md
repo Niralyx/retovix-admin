@@ -63,6 +63,7 @@ It opens on `http://localhost:5174` and needs the Retovix API. Make your account
 | `npm run lint` | Run ESLint static & accessibility checks |
 | `npm test` | Run Vitest suite |
 | `npm run build` | Type-check and build production bundle into `dist/` |
+| `npm run build:live` | The same for the live site. Stops when an address is missing. Used by Cloudflare Pages |
 
 ---
 
