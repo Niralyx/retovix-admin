@@ -24,7 +24,7 @@
 
 ## 🎯 Planned Capabilities
 
-> **Built:** sign-in with an authenticator app, list of shops, one shop (details, sales totals, activity), suspend and open again, plan and trial, activity of our team. The table below is the plan for the whole console.
+> **Built:** sign-in with an authenticator app, list of shops, one shop (details, sales totals, activity), suspend and open again, plan and trial, releases, activity of our team. The table below is the plan for the whole console.
 
 | Area | Planned Features |
 | :--- | :--- |

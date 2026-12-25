@@ -7,4 +7,7 @@ export const ROUTES = {
   shopSales: '/shops/:shopId/sales',
   shopActivity: '/shops/:shopId/activity',
   activity: '/activity',
+  releases: '/releases',
+  newRelease: '/releases/new',
+  release: '/releases/:releaseId',
 } as const;

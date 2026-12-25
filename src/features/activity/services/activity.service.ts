@@ -1,6 +1,6 @@
 import { api, type ApiAnswer } from '@/services/api';
 
-export type ActivityAction = 'signed_in' | 'admin_saved' | 'admin_removed' | 'shop_suspended' | 'shop_reopened' | 'plan_changed' | 'sales_viewed';
+export type ActivityAction = 'signed_in' | 'admin_saved' | 'admin_removed' | 'shop_suspended' | 'shop_reopened' | 'plan_changed' | 'sales_viewed' | 'release_saved' | 'release_published' | 'release_deleted';
 
 export interface Activity {
   id: string;

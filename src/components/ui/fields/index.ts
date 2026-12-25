@@ -5,6 +5,7 @@ export * from './text/PasswordInput';
 export * from './text/SearchInput';
 export * from './text/Textarea';
 export * from './text/OtpInput';
+export * from './choice/Checkbox';
 export * from './choice/RadioGroup';
 export * from './select/Dropdown';
 export * from './date/DatePicker';

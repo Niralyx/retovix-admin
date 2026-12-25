@@ -17,6 +17,9 @@ const ACTIONS: Record<ActivityAction, string> = {
   shop_reopened: 'Opened the shop again',
   plan_changed: 'Changed the plan',
   sales_viewed: 'Looked at the sales',
+  release_saved: 'Saved a version',
+  release_published: 'Published a version',
+  release_deleted: 'Deleted a planned version',
 };
 const cell = 'px-3 py-3 text-start align-top first:md:ps-6 last:md:pe-6';
 
@@ -29,7 +32,7 @@ export function ActivityTable({ shopId }: { shopId?: string }) {
   return (
     <AsyncView
       data={activity.data} isLoading={activity.isLoading} error={activity.error && getErrorMessage(activity.error)} onRetry={() => void activity.refetch()} isEmpty={({ items }) => items.length === 0}
-      empty={<div className="p-4 md:p-6"><EmptyState icon={ClipboardList} title="Nothing here yet" description="Suspending a shop, changing its plan and looking at its sales are written down here." /></div>}
+      empty={<div className="p-4 md:p-6"><EmptyState icon={ClipboardList} title="Nothing here yet" description="Suspending a shop, changing its plan, looking at its sales and publishing versions are written down here." /></div>}
     >
       {({ items, total, pageSize }) => (
         <>
