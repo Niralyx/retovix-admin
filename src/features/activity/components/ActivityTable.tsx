@@ -21,7 +21,7 @@ const ACTIONS: Record<ActivityAction, string> = {
   release_published: 'Published a version',
   release_deleted: 'Deleted a planned version',
 };
-const cell = 'px-3 py-3 text-start align-top first:md:ps-6 last:md:pe-6';
+const cell = 'px-3 py-3 text-start align-top first:ps-4 last:pe-4 first:md:ps-6 last:md:pe-6';
 
 /** What our team did, newest first. With a shop: only about that one. */
 export function ActivityTable({ shopId }: { shopId?: string }) {
@@ -37,9 +37,9 @@ export function ActivityTable({ shopId }: { shopId?: string }) {
       {({ items, total, pageSize }) => (
         <>
           <table aria-label="Activity" aria-busy={stale} className={cn('w-full text-sm', stale && 'opacity-60')}>
-            <thead className="border-b border-line bg-page text-xs text-muted uppercase">
+            <thead className="border-b border-line text-xs text-muted">
               <tr>
-                <th scope="col" className={cn(cell, 'hidden md:table-cell')}>Time</th><th scope="col" className={cn(cell, 'hidden md:table-cell')}>Who</th><th scope="col" className={cell}>What</th>
+                <th scope="col" className={cn(cell, 'hidden md:table-cell')}>Time</th><th scope="col" className={cn(cell, 'hidden md:table-cell')}>Who</th><th scope="col" className={cn(cell, 'max-md:ps-4')}>What</th>
                 {!shopId && <th scope="col" className={cn(cell, 'hidden sm:table-cell')}>Shop</th>}
                 <th scope="col" className={cn(cell, 'hidden lg:table-cell')}>IP address</th>
               </tr>
@@ -48,7 +48,7 @@ export function ActivityTable({ shopId }: { shopId?: string }) {
               {items.map((one) => (
                 <tr key={one.id} className="border-b border-line">
                   <td className={cn(cell, 'hidden whitespace-nowrap tabular-nums md:table-cell')}>{formatMoment(one.at)}</td><td className={cn(cell, 'hidden md:table-cell')}>{one.admin}</td>
-                  <td className={cn(cell, 'break-words')}>
+                  <td className={cn(cell, 'break-words max-md:ps-4')}>
                     <p className="font-medium">{ACTIONS[one.action]}</p>
                     {one.details && <p className="mt-0.5 text-muted">{one.details}</p>}
                     {one.reason && <p className="mt-0.5 text-muted">Reason: {one.reason}</p>}

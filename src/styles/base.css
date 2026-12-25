@@ -1,11 +1,11 @@
 @layer base {
   html {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   @media (min-width: 768px) {
     html {
-      font-size: 14px;
+      font-size: 15px;
     }
   }
 
@@ -41,6 +41,44 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Receipts: on paper there is only the print area, on the screen there is none. */
+.print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 3mm;
+  }
+
+  body:has(> .print-area) > *:not(.print-area) {
+    display: none !important;
+  }
+
+  body:has(> .print-area) {
+    background: var(--color-surface);
+  }
+
+  .print-area {
+    display: block;
+  }
+}
+
+/* The torn lower edge of a bill. */
+@utility receipt-edge {
+  padding-bottom: 6px;
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 12px 100%;
+}
+
+/* For rows that are swiped, and too low for a bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

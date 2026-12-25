@@ -13,18 +13,20 @@ export interface AppLayoutProps extends Pick<SidebarProps, 'header' | 'footer' |
   nav: NavGroup[];
   /** `left` comes after the sidebar button and the location; `trail: false` hides the location. */
   navbar?: Pick<NavbarProps, 'center' | 'right'> & { left?: ReactNode; trail?: boolean };
-  /** Your own menu instead of the sidebar; `useSidebar()` works inside it. */
+  /** Your own menu instead of the sidebar, or `false` for none. */
   menu?: ReactNode;
   /** Your own bar instead of the navbar. */
   topbar?: ReactNode;
-  /** Stays at the bottom right, above the page. */
+  /** Below the page, e.g. the menu of phones. */
+  bottom?: ReactNode;
+  /** Dialogs and boxes above the page. */
   floating?: ReactNode;
   /** Instead of the routed page. */
   children?: ReactNode;
 }
 
 /** Sidebar, navbar and the page. Only the main area scrolls. */
-export function AppLayout({ nav: groups, navbar, menu, topbar, floating, children, header = (collapsed: boolean) => <AppLogo compact={collapsed} />, ...sidebar }: AppLayoutProps) {
+export function AppLayout({ nav: groups, navbar, menu, topbar, bottom, floating, children, header = (collapsed: boolean) => <AppLogo compact={collapsed} />, ...sidebar }: AppLayoutProps) {
   const { pathname, key } = useLocation();
   const type = useNavigationType();
   const main = useRef<HTMLElement>(null);
@@ -84,6 +86,7 @@ export function AppLayout({ nav: groups, navbar, menu, topbar, floating, childre
               <Suspense fallback={<div className="p-4 md:p-6"><PageSkeleton /></div>}>{children ?? <Outlet />}</Suspense>
             </ErrorBoundary>
           </main>
+          {bottom}
           {floating}
         </div>
       </div>

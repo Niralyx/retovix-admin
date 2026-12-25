@@ -28,7 +28,7 @@ export function StatusDialog({ shop, onClose }: { shop: Shop; onClose: () => voi
           onClose();
         }}
       >
-        <FormField control={form.control} name="reason" rules={reasonRule} render={(field) => <Textarea {...field} label="Reason" helperText={closed ? 'Only for our own record.' : 'The owner reads this in the email.'} maxLength={300} rows={3} required />} />
+        <FormField control={form.control} name="reason" rules={reasonRule} render={(field) => <Textarea {...field} label="Reason" placeholder={closed ? 'e.g. The payment arrived' : 'e.g. The plan was not paid'} helperText={closed ? 'Only for our own record.' : 'The owner reads this in the email.'} maxLength={300} rows={3} required />} />
         <FormActions submitLabel={closed ? 'Open Again' : 'Suspend Shop'} onCancel={onClose} />
       </Form>
     </Modal>

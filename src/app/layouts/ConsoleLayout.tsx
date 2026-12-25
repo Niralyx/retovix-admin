@@ -1,10 +1,15 @@
-import { UserMenu } from '@/components/layout/navbar';
+import { useLocation } from 'react-router-dom';
+import { isActive } from '@/components/layout/navigation';
 import { navigation } from '@/config/navigation';
-import { useAuth } from '@/features/auth';
 import { AppLayout } from './AppLayout';
+import { PhoneBar } from './console/PhoneBar';
+import { TopBar } from './console/TopBar';
 
-/** The frame around every page after signing in. */
+const items = navigation.flatMap((group) => group.items);
+
+/** The frame around every page after signing in: a bar on top, and one for the thumb on phones. */
 export function ConsoleLayout() {
-  const { user, signOut } = useAuth();
-  return <AppLayout nav={navigation} filterable={false} navbar={{ right: user && <UserMenu user={user} onSignOut={() => void signOut().catch(() => undefined)} /> }} />;
+  const { pathname } = useLocation();
+  const current = items.find((item) => isActive(item, pathname));
+  return <AppLayout nav={navigation} menu={false} topbar={<TopBar items={items} current={current} />} bottom={<PhoneBar items={items} current={current} />} />;
 }

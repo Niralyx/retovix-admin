@@ -33,10 +33,10 @@ function PasswordStep({ problem, onDone }: { problem: string; onDone: (step: Log
   const form = useForm({ defaultValues: { email: '', password: '' } });
   return (
     <>
-      <h1 className="text-lg font-bold">Sign in to the owner console</h1>
+      <h1 className="text-xl font-semibold">Sign in to the owner console</h1>
       {problem && <Alert variant="warning" className="mt-3">{problem}</Alert>}
       <Form form={form} onSubmit={async (values) => onDone(await authService.login({ ...values, email: values.email.trim() }))} className="mt-4 gap-3">
-        <FormField control={form.control} name="email" rules={{ required: 'Enter your email address', pattern: { value: EMAIL, message: 'Enter a valid email address' } }} render={(field) => <EmailInput {...field} showIcon clearable label="Email" hideLabel placeholder="Email" autoComplete="username" required />} />
+        <FormField control={form.control} name="email" rules={{ required: 'Enter your email address', pattern: { value: EMAIL, message: 'Enter a valid email address' } }} render={(field) => <EmailInput {...field} showIcon clearable label="Email" hideLabel placeholder="you@company.com" autoComplete="username" required />} />
         <FormField control={form.control} name="password" rules={{ required: 'Enter your password' }} render={(field) => <PasswordInput {...field} showIcon label="Password" hideLabel placeholder="Password" autoComplete="current-password" required />} />
         <Button type="submit" fullWidth isLoading={form.formState.isSubmitting}>Next</Button>
       </Form>
@@ -58,7 +58,7 @@ function CodeStep({ step: { loginToken, setup }, onRestart }: { step: LoginStep;
   };
   return (
     <>
-      <h1 className="text-lg font-bold">{setup ? 'Set up your authenticator app' : 'Enter your code'}</h1>
+      <h1 className="text-xl font-semibold">{setup ? 'Set up your authenticator app' : 'Enter your code'}</h1>
       {setup ? (
         <ol className="mt-3 flex list-decimal flex-col gap-3 ps-5 text-sm">
           <li>Open an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator.</li>

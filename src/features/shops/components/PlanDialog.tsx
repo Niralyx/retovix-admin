@@ -53,7 +53,7 @@ export function PlanDialog({ shop, onClose }: { shop: Shop; onClose: () => void 
                 )}
               </>
             )}
-            <FormField control={form.control} name="reason" rules={reasonRule} render={(field) => <Textarea {...field} label="Reason" helperText="Only for our own record." maxLength={300} rows={2} required />} />
+            <FormField control={form.control} name="reason" rules={reasonRule} render={(field) => <Textarea {...field} label="Reason" placeholder="e.g. Paid by bank transfer" helperText="Only for our own record." maxLength={300} rows={2} required />} />
             <FormActions submitLabel="Save" onCancel={onClose} />
           </Form>
         )}

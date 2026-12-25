@@ -8,3 +8,4 @@
 - [~] 4. Shops (`src/features/shops`): list, details, sales totals, suspend and open again, plan and trial
 - [~] 6. Releases (`src/features/releases`): versions with their changes, publish, plan
 - [~] 5. Activity (`src/features/activity`): everything, or of one shop
+- [~] 7. New look: top bar, phone bar, dark look, sign-in; plan as a bill beside the shop, chart of its sales, preview of a version

@@ -1,6 +1,6 @@
-import { ArrowLeft } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { generatePath, Link, useNavigate, useParams } from 'react-router-dom';
+import { generatePath, useNavigate, useParams } from 'react-router-dom';
+import { PageBar } from '@/components/layout/page';
 import { useConfirm } from '@/components/shared/confirm';
 import { AsyncView } from '@/components/shared/states';
 import { Button } from '@/components/ui/button';
@@ -89,10 +89,7 @@ function Frame({ title, release, children }: { title: string; release?: Release 
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <title>{`${title} · ${appConfig.name}`}</title>
-      <header className="border-b border-line px-4 py-3 md:px-6">
-        <Link to={ROUTES.releases} className="inline-flex items-center gap-1.5 rounded-md text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"><ArrowLeft aria-hidden className="size-4" />All releases</Link>
-        <h1 className="mt-1 flex flex-wrap items-center gap-2 text-lg font-medium">{title}{release && <ReleaseStatusBadge status={release.status} />}</h1>
-      </header>
+      <PageBar title={title} backTo={{ to: ROUTES.releases, label: 'All releases' }} note={release && <ReleaseStatusBadge status={release.status} />} />
       {children}
     </div>
   );

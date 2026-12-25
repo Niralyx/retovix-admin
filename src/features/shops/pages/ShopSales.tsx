@@ -6,7 +6,8 @@ import { appConfig } from '@/config/app.config';
 import { cn } from '@/lib/cn';
 import { getErrorMessage } from '@/services/api-error';
 import { formatIso, isValidIso, startOfMonth } from '@/utils/date';
-import { ReportSums, ReportTable } from '../components/ReportTable';
+import { DayChart } from '../components/DayChart';
+import { ReportAnswer, ReportTable } from '../components/ReportTable';
 import { useOpenShop } from '../hooks/useOpenShop';
 import { useShopSales } from '../hooks/useShops';
 import { moneyIn, presetsOf } from '../utils/shop-text';
@@ -37,8 +38,12 @@ export function ShopSales() {
         empty={<div className="p-4 md:p-6"><EmptyState icon={BarChart3} title="No sales on these days" description="Choose other days or another store." /></div>}
       >
         {({ totals, days: rows, payments }) => (
-          <div aria-busy={stale} className={cn('flex flex-col gap-8 pt-6 pb-32', stale && 'opacity-60')}>
-            <ReportSums sums={[{ label: 'Sales after returns', value: format(totals.net) }, { label: 'Bills', value: String(totals.bills) }, { label: 'Returns', value: format(totals.returns) }, { label: 'Tax', value: format(totals.tax) }]} />
+          <div aria-busy={stale} className={cn('flex flex-col gap-10 pt-6 pb-10', stale && 'opacity-60')}>
+            <ReportAnswer
+              value={format(totals.net)} text={`Sales after returns, ${totals.bills === 1 ? '1 bill' : `${totals.bills} bills`}`}
+              facts={[...(totals.returns ? [{ label: 'Before returns', value: format(totals.sales) }, { label: 'Returned', value: format(totals.returns) }] : []), { label: 'Tax in it', value: format(totals.tax) }]}
+            />
+            <DayChart days={rows} from={days.from} to={days.to} currency={currency} />
             <ReportTable
               title="Payments" hint="Money the shop received, minus what it paid back for returns." rows={payments} keyOf={({ method }) => method}
               columns={[
