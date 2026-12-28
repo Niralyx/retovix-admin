@@ -1,6 +1,6 @@
 import { appConfig } from '@/config/app.config';
 import { addDays, addMonths, startOfMonth } from '@/utils/date';
-import type { ShopStatus, Subscription } from '../services/shops.service';
+import type { PlanWish, ShopStatus, Subscription } from '../services/shops.service';
 
 export const STATUS_LABELS: Record<ShopStatus, string> = { active: 'Active', suspended: 'Suspended', provisioning: 'Being set up', provisioning_failed: 'Setup failed', archived: 'Archived' };
 
@@ -9,6 +9,8 @@ export function trialText({ status, trialDaysLeft, plan }: Subscription) {
   if (status === 'trial_ended') return 'Trial ended';
   return plan === 'free' ? '' : 'Paid';
 }
+
+export const wishText = ({ plan, planName, billing }: PlanWish) => (plan === 'free' ? planName : `${planName}, billed ${billing}`);
 
 /** The day of a moment, in the timezone of the shop. */
 export const dayIn = (moment: string, timezone: string) => new Date(moment).toLocaleDateString('sv-SE', { timeZone: timezone });

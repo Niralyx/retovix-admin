@@ -23,8 +23,10 @@ function trialStart({ subscription, today, timezone }: Shop) {
 export function PlanDialog({ shop, onClose }: { shop: Shop; onClose: () => void }) {
   const plans = usePlans();
   const save = useChangePlan(shop.id);
-  const { plan = 'free', billing = 'yearly', status } = shop.subscription ?? {};
-  const form = useForm<PlanRequest>({ defaultValues: { plan, billing, status: status === 'active' && plan !== 'free' ? 'active' : 'trialing', trialEndsOn: trialStart(shop), reason: '' } });
+  const { plan: now = 'free', billing: billed = 'yearly', status } = shop.subscription ?? {};
+  /** The one that the owner asked for, if there is one. */
+  const { plan, billing } = shop.planRequest ?? { plan: now, billing: billed };
+  const form = useForm<PlanRequest>({ defaultValues: { plan, billing, status: status === 'active' && now !== 'free' ? 'active' : 'trialing', trialEndsOn: trialStart(shop), reason: '' } });
   const [chosen, how] = useWatch({ control: form.control, name: ['plan', 'status'] });
   const { today } = shop;
   return (

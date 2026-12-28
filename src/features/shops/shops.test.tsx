@@ -12,7 +12,7 @@ const SHOP: Shop = {
   owner: { name: 'Asha K', email: 'asha@example.com', phone: '+919876543210' },
   subscription: { plan: 'professional', planName: 'Professional', billing: 'yearly', status: 'trialing', trialEndsAt: '2026-12-31T18:29:59.000Z', trialDaysLeft: 7, currency: 'INR', perPeriodMinor: 1_558_800 },
   lastSaleAt: '2026-12-25T05:00:00.000Z', reachable: true, slug: 'siva-mart', phone: '', address: ['1 Main Road', 'Erode 638001'], gstin: '', currency: 'INR', timezone: 'Asia/Kolkata', today: '2026-12-25',
-  stores: [{ id: 'b1', name: 'Head Office', city: 'Erode', active: true }, { id: 'b2', name: 'Market', city: '', active: false }], people: 3, suspension: null,
+  stores: [{ id: 'b1', name: 'Head Office', city: 'Erode', active: true }, { id: 'b2', name: 'Market', city: '', active: false }], people: 3, suspension: null, planRequest: null,
 };
 const SUM = { bills: 2, sales: 200, returns: 20, net: 180, tax: 9 };
 
@@ -109,4 +109,21 @@ it('asks for the sales only when that part is opened, and shows the activity', a
   await userEvent.click(within(screen.getByRole('navigation', { name: 'Parts of this shop' })).getByRole('link', { name: 'Activity' }));
   expect(await screen.findByText('Reason: Not paid')).toBeInTheDocument();
   expect(calls.at(-1)?.query.get('shopId')).toBe('s1');
+});
+
+it('shows who asks for a plan, and starts with that plan', async () => {
+  const calls = server({ planRequest: { plan: 'free', planName: 'Free', billing: 'monthly', at: SHOP.createdAt, phone: '+919840112233', note: 'Call after 4' } });
+  const router = openPage('/shops?status=asked');
+  const table = await screen.findByRole('table', { name: 'Shops' });
+  expect(within(table).getAllByText('Asks for Free').length).toBeGreaterThan(0);
+  const { query } = calls.find(({ path }) => path === '/admin/tenants') ?? {};
+  expect([query?.get('asked'), query?.get('status')]).toEqual(['true', null]);
+  await router.navigate('/shops/s1');
+  expect(await screen.findByText('Call after 4')).toBeInTheDocument();
+  expect(screen.getByText(/Phone \+919840112233/)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Set the Plan' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Change Plan' });
+  await userEvent.type(await within(dialog).findByLabelText(/^Reason/), 'Asked for it');
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+  await waitFor(() => expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({ plan: 'free', status: 'active' }));
 });

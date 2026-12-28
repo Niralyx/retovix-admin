@@ -12,6 +12,7 @@ import { formatMoment } from '@/utils/date';
 import { PlanDialog } from '../components/PlanDialog';
 import { StatusBadge } from '../components/ShopBadges';
 import { StatusDialog } from '../components/StatusDialog';
+import { wishText } from '../utils/shop-text';
 import { useShop } from '../hooks/useShops';
 
 const PARTS = [{ id: 'details', label: 'Details', path: ROUTES.shop }, { id: 'sales', label: 'Sales', path: ROUTES.shopSales }, { id: 'activity', label: 'Activity', path: ROUTES.shopActivity }];
@@ -34,6 +35,14 @@ export function ShopPage() {
         {(open) => (
           <>
             {open.suspension && <div className="px-4 pt-4 md:px-6"><Alert variant="warning" title={`Suspended by ${open.suspension.by}, ${formatMoment(open.suspension.at)}`}>{open.suspension.reason}</Alert></div>}
+            {open.planRequest && (
+              <div className="px-4 pt-4 md:px-6">
+                <Alert variant="info" title={`Asks for ${wishText(open.planRequest)}`} action={<Button size="sm" variant="outline" onClick={() => setDialog('plan')}>Set the Plan</Button>}>
+                  <p>{`Sent ${formatMoment(open.planRequest.at)}. ${open.planRequest.phone ? `Phone ${open.planRequest.phone}.` : 'No phone number given.'} Agree on the payment first.`}</p>
+                  {open.planRequest.note && <p className="mt-1 break-words whitespace-pre-line">{open.planRequest.note}</p>}
+                </Alert>
+              </div>
+            )}
             <SectionTabs label="Parts of this shop" items={PARTS.map(({ id, label, path }) => ({ id, label, to: generatePath(path, { shopId }), exact: true }))} className="shrink-0 border-b border-line px-4 pt-1 md:px-6" />
             <Outlet context={open} />
             {dialog === 'plan' && <PlanDialog shop={open} onClose={close} />}

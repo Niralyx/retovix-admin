@@ -15,6 +15,15 @@ export interface Subscription {
   /** In paise, for all stores and the whole month or year. */
   perPeriodMinor: number;
 }
+/** What the owner asked us for. */
+export interface PlanWish {
+  plan: PlanCode;
+  planName: string;
+  billing: Billing;
+  at: string;
+  phone: string;
+  note: string;
+}
 export interface ShopRow {
   id: string;
   number: string;
@@ -24,6 +33,8 @@ export interface ShopRow {
   createdAt: string;
   owner: { name: string; email: string; phone: string };
   subscription: Subscription | null;
+  /** Null: nothing, or it is answered. */
+  planRequest: PlanWish | null;
   lastSaleAt: string | null;
   /** False: its database did not answer, so the last sale is not known. */
   reachable: boolean;
@@ -51,6 +62,8 @@ export interface ShopList {
 export interface ShopsQuery {
   search: string;
   status: string;
+  /** Only shops that wait for an answer about a plan. */
+  asked?: true | undefined;
   page: number;
 }
 export interface PlanRequest {
